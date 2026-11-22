@@ -775,7 +775,7 @@ $("template").addEventListener("change", () => {
   const sel = $("template") as HTMLSelectElement;
   const v = sel.value;
   sel.value = "";
-  if (!v || !confirm("Remplacer le monde en cours (on peut annuler) ?")) return;
+  if (!v) return;
   if (v === "verrier") load(worldToJsonObject(buildVerrierHouse(), "La Maison Verrier (copie)"), "Modèle : la Maison Verrier.");
   else if (v === "demo") load(worldToJsonObject(buildDemoWorld(), "L'atelier (copie)"), "Modèle : l'atelier.");
   else load(emptyWorld(), "Monde vide.");
@@ -817,10 +817,12 @@ $("btn-play").addEventListener("click", () => void playAt(doc.player.position[0]
 
 async function playAt(x: number, z: number): Promise<void> {
   await setItem(customWorldKey, JSON.stringify(doc));
-  const url = new URL("./", location.href);
-  url.searchParams.set("world", "custom");
-  url.searchParams.set("at", `${r3(x)},${r3(z)},${doc.player.yaw}`);
-  window.open(url, "tellme-play");
+  try { localStorage.setItem("tellme.playtest", `${r3(x)},${r3(z)},${doc.player.yaw}`); } catch { /* sans stockage : départ du joueur */ }
+  const url = new URL("./index.html#essai", location.href).href;
+  // Un nouvel onglet si possible ; sinon (cadre qui l'interdit), dans celui-ci.
+  let opened: Window | null = null;
+  try { opened = window.open(url, "tellme-play"); } catch { opened = null; }
+  if (!opened) location.href = url;
 }
 
 // ---------------------------------------------------------------- Boucle

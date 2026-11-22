@@ -29,8 +29,14 @@ const ui = {
 };
 
 const params = new URLSearchParams(location.search);
-/** « Jouer ici » depuis l'éditeur : le monde de l'éditeur, le joueur à l'endroit choisi, sans sauvegarde. */
-const playtest = params.has("at");
+/**
+ * « Jouer ici » depuis l'éditeur (adresse #essai) : le monde de l'éditeur, le joueur à l'endroit choisi, sans sauvegarde.
+ * L'endroit passe par le stockage local plutôt que par l'adresse (certains hébergeurs ne transmettent pas les paramètres).
+ */
+const playtest = location.hash === "#essai" || params.has("at");
+function playtestStart(): string {
+  try { return params.get("at") ?? localStorage.getItem("tellme.playtest") ?? ""; } catch { return params.get("at") ?? ""; }
+}
 
 let settings: Settings = loadSettings();
 const voice = new Voice();
@@ -85,7 +91,7 @@ async function startGame(fresh = false): Promise<void> {
   if (built.note) story.system(built.note);
 
   if (playtest) {
-    const [x, z, yaw] = (params.get("at") ?? "").split(",").map(Number);
+    const [x, z, yaw] = playtestStart().split(",").map(Number);
     if (Number.isFinite(x) && Number.isFinite(z)) world.player.position = new Vec3(x, 0, z);
     if (Number.isFinite(yaw)) world.player.yaw = yaw;
     story.system("Essai depuis l'éditeur : la partie n'est pas sauvegardée.");
@@ -382,8 +388,18 @@ ui.testLlm.addEventListener("click", async () => {
   const probe = Game.create(buildDemoWorld(), new AabbRaycaster(buildDemoWorld()), llmConfig(candidate));
   ui.llmStatus.textContent = (await probe.play("llm")).text;
 });
+// Deux temps (pas de confirm(), refusé par certains cadres) : « Nouvelle partie », puis « Vraiment ? ».
+let confirmTimer = 0;
 ui.newGame.addEventListener("click", () => {
-  if (!confirm("Effacer la partie en cours et recommencer ?")) return;
+  if (!ui.newGame.classList.contains("armed")) {
+    ui.newGame.classList.add("armed");
+    ui.newGame.textContent = "Effacer la partie en cours ?";
+    clearTimeout(confirmTimer);
+    confirmTimer = window.setTimeout(() => { ui.newGame.classList.remove("armed"); ui.newGame.textContent = "Nouvelle partie"; }, 4000);
+    return;
+  }
+  ui.newGame.classList.remove("armed");
+  ui.newGame.textContent = "Nouvelle partie";
   ui.dialog.close();
   void startGame(true);
 });
