@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0e0c0a" />
+  <title>TellMe — Éditeur de monde</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/editor/editor.css" />
+</head>
+<body>
+  <div id="editor">
+    <header id="toolbar">
+      <a href="./" class="brand" title="Retour au jeu">TellMe</a>
+      <span class="sep"></span>
+      <select id="template" title="Partir d'un modèle">
+        <option value="">Nouveau…</option>
+        <option value="verrier">La Maison Verrier</option>
+        <option value="demo">L'atelier (démo)</option>
+        <option value="empty">Pièce vide</option>
+      </select>
+      <button id="btn-import" title="Ouvrir un fichier JSON">Ouvrir</button>
+      <button id="btn-export" title="Télécharger le monde en JSON">Exporter</button>
+      <input id="file" type="file" accept=".json,application/json" hidden />
+      <span class="sep"></span>
+      <button id="btn-undo" title="Annuler (Ctrl+Z)">↶</button>
+      <button id="btn-redo" title="Rétablir (Ctrl+Maj+Z)">↷</button>
+      <span class="sep"></span>
+      <span class="group" role="group" aria-label="Outil">
+        <button id="tool-select" class="tool on" title="Sélectionner (Q)">Sélection</button>
+        <button id="tool-move" class="tool" title="Déplacer (W)">Déplacer</button>
+        <button id="tool-size" class="tool" title="Redimensionner (E)">Taille</button>
+      </span>
+      <label class="snap">Pas <select id="snap"><option value="0">libre</option><option value="0.05" selected>5 cm</option><option value="0.1">10 cm</option><option value="0.25">25 cm</option><option value="0.5">50 cm</option></select></label>
+      <span class="sep"></span>
+      <button id="btn-add-entity">+ Objet</button>
+      <button id="btn-add-room">+ Pièce</button>
+      <button id="btn-add-door">+ Porte</button>
+      <span class="sep"></span>
+      <button id="btn-play-here" class="primary" title="Cliquer ensuite au sol pour choisir le départ">Jouer ici</button>
+      <button id="btn-play" title="Jouer depuis le départ du joueur">Jouer</button>
+      <span id="status"></span>
+    </header>
+
+    <aside id="outline">
+      <input id="filter" type="search" placeholder="Filtrer…" />
+      <div id="tree"></div>
+    </aside>
+
+    <main id="viewport"></main>
+
+    <aside id="inspector">
+      <div id="props"></div>
+      <details id="world-details">
+        <summary>Monde : départ, aube, quêtes, déclencheurs</summary>
+        <div id="world-props"></div>
+      </details>
+      <details id="problems-details" open>
+        <summary>Vérifications</summary>
+        <ul id="problems"></ul>
+      </details>
+    </aside>
+  </div>
+  <script type="module" src="./src/editor/editor.ts"></script>
+</body>
+</html>

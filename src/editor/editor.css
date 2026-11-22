@@ -1,0 +1,60 @@
+:root {
+  --bg: #0e0c0a; --panel: #161310; --panel-2: #1f1a15; --line: #ffffff16; --text: #e8dfc8; --dim: #a89f8c; --accent: #d9a35b; --sel: #4fd1ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+#editor { display: grid; grid-template: "bar bar bar" auto "out view insp" 1fr / 230px 1fr 320px; height: 100dvh; }
+#toolbar { grid-area: bar; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { color: var(--accent); text-decoration: none; font-weight: 600; letter-spacing: .05em; }
+.sep { width: 1px; height: 20px; background: var(--line); }
+.group { display: inline-flex; }
+.group button { border-radius: 0; }
+.group button:first-child { border-radius: 5px 0 0 5px; }
+.group button:last-child { border-radius: 0 5px 5px 0; }
+button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 4px 9px; cursor: pointer; }
+button:hover { border-color: #ffffff33; }
+button.on { border-color: var(--sel); color: var(--sel); }
+button.primary { border-color: #d9a35b88; color: var(--accent); }
+button.armed { background: #d9a35b33; }
+button.danger { color: #e59a8a; border-color: #b5523f66; }
+.snap { display: inline-flex; gap: 4px; align-items: center; color: var(--dim); }
+#status { margin-left: auto; color: var(--dim); }
+select, input[type="text"], input[type="number"], input[type="search"], textarea {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px;
+}
+#outline { grid-area: out; background: var(--panel); border-right: 1px solid var(--line); overflow: auto; padding: 8px; }
+#filter { width: 100%; margin-bottom: 6px; }
+#tree h4 { margin: 10px 0 3px; color: var(--dim); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+#tree .item { padding: 2px 6px; border-radius: 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 6px; align-items: center; }
+#tree .item:hover { background: #ffffff0c; }
+#tree .item.sel { background: #4fd1ff22; color: var(--sel); }
+#tree .item .dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+#tree .item.scenery { color: var(--dim); }
+#tree .item small { color: var(--dim); margin-left: auto; }
+#viewport { grid-area: view; position: relative; overflow: hidden; }
+#viewport.picking { cursor: crosshair; }
+#inspector { grid-area: insp; background: var(--panel); border-left: 1px solid var(--line); overflow: auto; padding: 8px 10px; }
+#inspector h3 { margin: 4px 0 8px; font-weight: 500; }
+.field { display: grid; grid-template-columns: 96px 1fr; gap: 6px; align-items: center; margin: 4px 0; }
+.field > span { color: var(--dim); }
+.field input[type="text"], .field input[type="number"], .field select, .field textarea { width: 100%; }
+.field textarea { min-height: 54px; resize: vertical; }
+.vec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.vec input { width: 100%; }
+.traits { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.traits label { display: inline-flex; gap: 3px; align-items: center; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; padding: 4px 8px 8px; }
+legend { color: var(--accent); font-size: 11px; padding: 0 4px; }
+details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
+summary { cursor: pointer; color: var(--dim); }
+textarea.json { width: 100%; min-height: 180px; font: 11px/1.35 ui-monospace, monospace; }
+#problems { margin: 6px 0; padding-left: 18px; color: #e59a8a; }
+#problems li.ok { color: #8fbf8f; list-style: none; margin-left: -18px; }
+.hud { position: absolute; left: 8px; bottom: 8px; background: #000a; padding: 4px 8px; border-radius: 4px; color: var(--dim); pointer-events: none; font-size: 12px; }
+.label3d { color: #e8dfc8; font-size: 11px; background: #000b; padding: 1px 4px; border-radius: 3px; white-space: nowrap; pointer-events: none; }
+@media (max-width: 900px) {
+  #editor { grid-template: "bar" auto "view" 50dvh "insp" 1fr "out" auto / 1fr; }
+  #outline { max-height: 30dvh; }
+}
