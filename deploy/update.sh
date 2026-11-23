@@ -17,7 +17,9 @@ gh run download "$run" -R "$REPO" -n tellme-web -D "$tmp"
 [ -f "$tmp/index.html" ] || { echo "Artefact incomplet."; exit 1; }
 echo "$run" > "$tmp/.run-id"
 # Les nouveaux fichiers d'abord, puis on retire les anciens : jamais de page à moitié servie.
-sudo mkdir -p "$TARGET"
-sudo rsync -a "$tmp/" "$TARGET/"
-sudo rsync -a --delete "$tmp/" "$TARGET/"
+# sudo seulement si le dossier n'est pas à nous (pour le cron : sudo chown -R $USER /var/www/tellme).
+SUDO=""; { mkdir -p "$TARGET" 2>/dev/null && [ -w "$TARGET" ]; } || SUDO="sudo"
+$SUDO mkdir -p "$TARGET"
+$SUDO rsync -a "$tmp/" "$TARGET/"
+$SUDO rsync -a --delete "$tmp/" "$TARGET/"
 echo "TellMe mis à jour : build $run ($BRANCH)."
