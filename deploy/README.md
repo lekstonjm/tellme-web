@@ -1,6 +1,6 @@
 # TellMe sur le Raspberry Pi (tellme.dimbiddle.ovh)
 
-Le site est statique : la CI le construit (artefact `tellme-web`), le Pi le sert avec nginx, et le tunnel
+Le site est statique : la CI le construit et le pousse sur la branche `site/<branche>`, le Pi le sert avec nginx, et le tunnel
 Cloudflare l'expose en HTTPS (indispensable pour le service worker, l'installation et le micro).
 Aucun secret côté serveur : la clé d'IA reste dans le navigateur de chaque joueur.
 
@@ -50,11 +50,10 @@ Le job ne tourne que sur des push (jamais sur une pull request) : seul ton code 
 ## 3 bis. Mise à jour à la main
 
 ```bash
-gh auth login            # une fois
-./update.sh              # dernier build réussi de main
-./update.sh web          # ou d'une autre branche
+./update.sh          # le site construit depuis main
+./update.sh web      # ou depuis une autre branche
 ```
-Le script ne retélécharge rien si le build est déjà en place ; on peut le mettre en cron.
+Il clone la branche `site/<branche>` (il faut un accès en lecture au dépôt : clé SSH, ou
+`TELLME_REPO=https://<jeton>@github.com/lekstonjm/tellme-godot.git`).
 
-Sans `gh` : construire ailleurs (`cd web && npm ci && npm run build`) puis
-`rsync -a --delete dist/ pi:/var/www/tellme/`.
+Sans CI : `cd web && npm ci && npm run build`, puis `rsync -a --delete dist/ pi:/var/www/tellme/`.
