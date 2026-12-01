@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0e0c0a" />
+  <meta name="description" content="La Maison Verrier — une fiction interactive où la perception est simulée." />
+  <title>TellMe — La Maison Verrier</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <script type="module" crossorigin src="./assets/main-DwazzZWi.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/storage-DKIhgBao.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-6NGQHJ1N.css">
+</head>
+<body>
+  <div id="app">
+    <header id="bar">
+      <span id="clock" aria-live="off">3 h 00</span>
+      <span id="title">La Maison Verrier</span>
+      <span class="tools">
+        <button id="btn-debug" class="icon" title="Vue de débogage (3D)" aria-label="Vue de débogage" hidden>◈</button>
+        <button id="btn-voice" class="icon" title="Voix" aria-label="Voix">♪</button>
+        <button id="btn-settings" class="icon" title="Paramètres" aria-label="Paramètres">⚙</button>
+      </span>
+    </header>
+
+    <main id="scroller">
+      <div id="story" aria-live="polite"></div>
+    </main>
+
+    <section id="debug-panel" hidden></section>
+
+    <form id="prompt" autocomplete="off">
+      <button id="btn-mic" type="button" class="icon" title="Parler" aria-label="Parler" hidden>●</button>
+      <input id="command" name="command" type="text" enterkeyhint="send" autocapitalize="off" spellcheck="false"
+             placeholder="Que fais-tu ?" aria-label="Ta commande" />
+      <button id="btn-send" type="submit" class="icon" aria-label="Envoyer">➤</button>
+    </form>
+
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="faint" aria-hidden="true"></div>
+
+    <div id="ending" hidden>
+      <div class="card">
+        <h2 id="ending-title"></h2>
+        <p id="ending-text"></p>
+        <button id="btn-restart">Nouvelle partie</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Paramètres</h2>
+
+      <fieldset>
+        <legend>Narration par IA</legend>
+        <label>Fournisseur
+          <select name="provider">
+            <option value="off">Aucun (gabarits, hors ligne)</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="groq">Groq</option>
+            <option value="ollama">Ollama (local)</option>
+          </select>
+        </label>
+        <label data-for="anthropic">Clé API Anthropic
+          <input name="anthropicKey" type="password" autocomplete="off" placeholder="sk-ant-…" />
+        </label>
+        <label data-for="groq">Clé API Groq
+          <input name="groqKey" type="password" autocomplete="off" placeholder="gsk_…" />
+        </label>
+        <label data-for="ollama">Adresse d'Ollama
+          <input name="ollamaHost" type="url" placeholder="http://localhost:11434" />
+        </label>
+        <label data-for="anthropic groq ollama">Modèle (vide : par défaut)
+          <input name="model" type="text" autocomplete="off" />
+        </label>
+        <p class="hint">La clé reste sur cet appareil (stockage du navigateur) ; elle n'est envoyée qu'au fournisseur choisi.
+          Ollama doit autoriser cette page : <code>OLLAMA_ORIGINS=*</code>.</p>
+        <p class="hint" id="llm-status"></p>
+        <button type="button" id="btn-test-llm">Tester</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Voix et texte</legend>
+        <label class="row"><input name="voice" type="checkbox" /> Lire à voix haute</label>
+        <label>Voix
+          <select name="voiceName"></select>
+        </label>
+        <label>Débit
+          <input name="voiceRate" type="range" min="0.6" max="1.6" step="0.05" />
+        </label>
+        <label>Effets du texte
+          <select name="effects">
+            <option value="2">Complets</option>
+            <option value="1">Discrets</option>
+            <option value="0">Aucun</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Partie</legend>
+        <label>Monde
+          <select name="world">
+            <option value="verrier">La Maison Verrier</option>
+            <option value="demo">L'atelier (démo)</option>
+            <option value="custom">Mon monde (éditeur)</option>
+          </select>
+        </label>
+        <label class="row"><input name="debug" type="checkbox" /> Mode debug (faits du narrateur, vue 3D)</label>
+        <div class="buttons">
+          <button type="button" id="btn-new-game" class="danger">Nouvelle partie</button>
+          <a class="button" href="./editor.html">Éditeur de monde</a>
+        </div>
+      </fieldset>
+
+      <div class="buttons end">
+        <button value="close" class="primary">Fermer</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>
