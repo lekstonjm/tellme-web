@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Mise à jour à la main de TellMe sur le Pi (sans le runner) : installe le dernier site construit par la CI,
-# qui est sur la branche site/<branche> du dépôt. Il faut un accès en lecture au dépôt (clé SSH ou jeton).
+# Mise à jour de TellMe sur le Pi : installe le dernier site construit par la CI,
+# qui est sur la branche site/<branche> du dépôt (public : aucun accès à configurer).
 # Usage : ./update.sh [branche]      (main par défaut)
 set -euo pipefail
-REPO="${TELLME_REPO:-git@github.com:lekstonjm/tellme-godot.git}"
+REPO="${TELLME_REPO:-https://github.com/lekstonjm/tellme-web.git}"
 BRANCH="${1:-main}"
 TARGET="${TELLME_WWW:-/var/www/tellme}"
 

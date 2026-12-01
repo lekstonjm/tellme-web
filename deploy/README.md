@@ -1,6 +1,7 @@
 # TellMe sur le Raspberry Pi (tellme.dimbiddle.ovh)
 
-Le site est statique : la CI le construit et le pousse sur la branche `site/<branche>`, le Pi le sert avec nginx, et le tunnel
+Le site est d'abord publié sur GitHub Pages. Pour le servir aussi depuis le Pi : la CI pousse le build sur
+la branche `site/<branche>`, le Pi le sert avec nginx, et le tunnel
 Cloudflare l'expose en HTTPS (indispensable pour le service worker, l'installation et le micro).
 Aucun secret côté serveur : la clé d'IA reste dans le navigateur de chaque joueur.
 
@@ -33,27 +34,13 @@ Cloudflare respecte les en-têtes `Cache-Control` de nginx : `sw.js` et les page
 à empreinte sont gardés en cache. Pour réserver le jeu à toi, ajoute une application Cloudflare Access sur
 le sous-domaine (facultatif).
 
-## 3. Mise à jour automatique : runner sur le Pi (recommandé)
-
-Le runner GitHub Actions tourne sur le Pi et va lui-même chercher le travail chez GitHub : rien à ouvrir,
-pas de secret à gérer. À chaque push sur `main` (ou `web`), la CI construit puis le Pi installe le build.
-
-1. Dépôt → Settings → Actions → Runners → **New self-hosted runner** → Linux, ARM64 (ou ARM en 32 bits).
-   Suis les commandes affichées sur le Pi, en ajoutant l'étiquette `pi` :
-   ```bash
-   ./config.sh --url https://github.com/lekstonjm/tellme-godot --token <jeton affiché> --labels pi --unattended
-   sudo ./svc.sh install && sudo ./svc.sh start     # en service, redémarre avec le Pi
-   ```
-2. Le dossier du site appartient à l'utilisateur du runner : `sudo mkdir -p /var/www/tellme && sudo chown -R $USER /var/www/tellme`.
-Le job ne tourne que sur des push (jamais sur une pull request) : seul ton code s'exécute sur le Pi.
-
-## 3 bis. Mise à jour à la main
+## 3. Mise à jour
 
 ```bash
 ./update.sh          # le site construit depuis main
 ./update.sh web      # ou depuis une autre branche
 ```
 Il clone la branche `site/<branche>` (il faut un accès en lecture au dépôt : clé SSH, ou
-`TELLME_REPO=https://<jeton>@github.com/lekstonjm/tellme-godot.git`).
+`TELLME_REPO=https://github.com/lekstonjm/tellme-web.git` (dépôt public : pas de jeton`).
 
 Sans CI : `cd web && npm ci && npm run build`, puis `rsync -a --delete dist/ pi:/var/www/tellme/`.
